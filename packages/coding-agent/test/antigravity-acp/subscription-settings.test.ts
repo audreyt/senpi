@@ -63,7 +63,7 @@ describe("subscription delegation opt-in", () => {
 			},
 		};
 		registerSubscriptionTools(host, root);
-		expect(names).toEqual(enabled ? ["antigravity_acp_models", "antigravity_acp_task"] : []);
+		expect(names).toEqual(enabled ? ["antigravity_acp_models", "antigravity_acp_usage", "antigravity_acp_task"] : []);
 	});
 
 	test("prefers global settings.jsonc over stale settings.json and ignores project jsonc", () => {

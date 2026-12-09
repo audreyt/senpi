@@ -4,6 +4,7 @@ import { resolveAgyExecutable } from "./executable.ts";
 import { loadAntigravityAcpSettingsFromDisk } from "./settings.ts";
 import { runSubscriptionSession } from "./subscription-session.ts";
 import { loadSubscriptionSettings } from "./subscription-settings.ts";
+import { runSubscriptionUsage } from "./subscription-usage.ts";
 
 const taskParameters = Type.Object(
 	{
@@ -42,6 +43,20 @@ export function registerSubscriptionTools(pi: Pick<ExtensionAPI, "registerTool">
 		parameters: Type.Object({}, { additionalProperties: false }),
 		async execute(_id, _params, signal, _update, ctx) {
 			const details = await runSubscriptionSession(sessionInput(ctx.cwd, signal));
+			return { content: [{ type: "text", text: JSON.stringify(details) }], details };
+		},
+	});
+	pi.registerTool({
+		name: "antigravity_acp_usage",
+		label: "Antigravity account usage",
+		description:
+			"Read the existing AGY account's current five-hour and weekly subscription quota windows through the official agy CLI. Requires global subscription opt-in; never logs in.",
+		parameters: Type.Object({}, { additionalProperties: false }),
+		async execute(_id, _params, signal, _update, ctx) {
+			const details = await runSubscriptionUsage({
+				...sessionInput(ctx.cwd, signal),
+				cwd: ctx.cwd,
+			});
 			return { content: [{ type: "text", text: JSON.stringify(details) }], details };
 		},
 	});
