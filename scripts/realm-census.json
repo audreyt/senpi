@@ -3987,6 +3987,10 @@
 			"class": "constant",
 			"reason": "tool parameter schema created at load; no task state"
 		},
+		"packages/coding-agent/src/core/extensions/builtin/antigravity-acp/subscription-usage.ts#usageEnvelopeSchema": {
+			"class": "constant",
+			"reason": "official agy usage response schema created at load; no account state"
+		},
 		"packages/coding-agent/src/core/extensions/builtin/antigravity-acp/workspace.ts#AGENT_DESCRIPTION": {
 			"class": "constant",
 			"reason": "value computed or aliased at load; never written after load"
