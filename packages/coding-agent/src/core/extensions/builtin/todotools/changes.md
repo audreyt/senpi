@@ -1,5 +1,22 @@
 # todotools Fork Tracker
 
+## 2026-12-14 - init drops stray fields beside an unambiguous list/items payload
+
+### What changed
+
+- `normalize.ts`: a non-empty `list` now wins over stray flat `items` on init, an empty `list` pad beside non-empty `items` is dropped for the flat shape, and stray `task` (always) / `phase` (beside a non-empty list) on init are dropped with one `[auto-corrected]` correction naming each dropped field. `phase` still names a flattened init's single phase. Remaining field conflicts (`start`/`done`/`drop`/`rm`/`append`, and `init` with only `task`) now name the unexpected fields and the exact accepted form instead of the generic conflicting-shapes message. `prompt.ts` gains an omit-unused-fields rule and the `items` schema description now covers init as well as append.
+
+### Why
+
+- Live sessions (astra/mythos, 2026-12-14) looped forever on `todo init (4 phases, 16 tasks)`: the all-fields serializer filled `task` with the first task and `phase` with the first phase beside a correct `list`, and normalize rejected any non-blank `task` on init with a generic conflicting-shapes error that never named `task`. Each retry toggled `items` while keeping `task`/`phase`, so no retry could succeed. `initPhases` already treats `list` as authoritative (`list ?? items`) and never reads `task` on init, so dropping strays loses nothing.
+
+### Why an extension could not handle it
+
+- This is the todotools builtin's own normalize layer.
+
+### Expected merge conflict zones
+
+- `normalize.ts` list/items precedence and the `init` switch case; `prompt.ts` Rules.
 ## 2026-10-15 - A one-task list reaches no handoff moment (senpi#3323)
 
 ### What changed
