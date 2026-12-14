@@ -12,6 +12,8 @@
 
 ### Fixed
 
+- `todo init` no longer rejects a correct phased list when stray `task`/`phase`/`items` fields filed beside it: the strays are dropped with a correction naming each one, and remaining field conflicts name the accepted form. This ends the retry loop where a session repeated `todo init (4 phases, 16 tasks)` on a generic conflicting-shapes error that never named the stray field.
+
 - Updated body-parser, fast-uri, Undici and direct Zod dependencies to patch production security advisories within their existing major versions. Sandbox-runtime's transitive Zod 3 advisory remains blocked on an upstream migration; no audit checks are suppressed.
 
 - Updated transitive Hono and ip-address dependencies to patch static-path double decoding and quadratic IPv6 zone parsing vulnerabilities (GHSA-5r4p-p66f-jhc7, GHSA-rxp7-6hxx-x8q5).
